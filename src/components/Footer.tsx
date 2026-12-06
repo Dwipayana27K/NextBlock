@@ -1,6 +1,14 @@
 'use client';
 
+import { useState, useEffect } from 'react';
+
 export default function Footer() {
+  const [year, setYear] = useState('2024');
+
+  useEffect(() => {
+    setYear(new Date().getFullYear().toString());
+  }, []);
+
   return (
     <footer className="border-t border-[#dddddd] py-16 px-6 bg-white">
       <div className="max-w-6xl mx-auto">
@@ -65,7 +73,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-[#ebebeb] flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-[#6a6a6a] text-sm">
-            © {new Date().getFullYear()} Alex Rivera. Built with Next.js &amp; Tailwind CSS.
+            © {year} Alex Rivera. Built with Next.js &amp; Tailwind CSS.
           </p>
 
           <div className="flex items-center gap-6">
